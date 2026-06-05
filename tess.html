@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Akun Game - GameVault</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ==================== VARIABLES (SAMA DENGAN MAIN) ==================== */
+:root {
+    --primary: #8b5cf6;
+    --primary-dark: #7c3aed;
+    --primary-light: #a78bfa;
+    --accent: #f59e0b;
+    --accent-hover: #d97706;
+    --success: #10b981;
+    --danger: #ef4444;
+    --secondary: #0f172a;
+    --bg-light: #f8fafc;
+    --bg-dark: #1e1b4b;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    --bg-card: #ffffff;
+    --border: #e2e8f0;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+    --shadow-xl: 0 20px 50px rgba(0,0,0,0.15);
+    --shadow-glow: 0 0 40px rgba(139,92,246,0.25);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 24px;
+    --radius-xl: 50px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==================== RESET ==================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--bg-light); color: var(--text-primary); line-height: 1.7; overflow-x: hidden; }
+h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; font-weight: 700; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; }
+button { cursor: pointer; }
+
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; font-size: 1rem; font-weight: 600; border-radius: var(--radius-xl); cursor: pointer; border: none; transition: var(--transition); }
+.btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; box-shadow: 0 4px 20px rgba(139,92,246,0.4); }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(139,92,246,0.5); }
+.text-gradient { background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hidden { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+.show { opacity: 1; transform: translateY(0); }
+.section-title { text-align: center; margin-bottom: 50px; }
+.section-title h2 { font-size: 2.5rem; margin-bottom: 12px; color: var(--secondary); }
+.section-title p { font-size: 1.1rem; color: var(--text-secondary); }
+
+/* ==================== HEADER (SAMA) ==================== */
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 16px 0; transition: var(--transition); }
+header.scrolled { background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); padding: 10px 0; box-shadow: var(--shadow-sm); }
+.nav-wrap { display: flex; align-items: center; justify-content: space-between; background: white; padding: 12px 32px; border-radius: var(--radius-xl); box-shadow: var(--shadow-md); }
+.logo { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; font-weight: 800; color: var(--primary); font-family: 'Outfit', sans-serif; }
+.logo-icon { width: 42px; height: 42px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; }
+.nav-links { display: flex; gap: 28px; }
+.nav-link { font-weight: 500; color: var(--text-secondary); position: relative; padding: 8px 0; }
+.nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 3px; background: var(--primary); border-radius: 10px; transition: var(--transition); }
+.nav-link:hover, .nav-link.active { color: var(--primary); }
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+.nav-actions { display: flex; gap: 14px; align-items: center; }
+.mobile-toggle { display: none; font-size: 1.4rem; cursor: pointer; }
+
+/* ==================== ACCOUNTS PAGE ==================== */
+.accounts-page { padding-top: 140px; padding-bottom: 80px; min-height: 100vh; }
+
+.page-header { margin-bottom: 40px; }
+.breadcrumb { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; font-size: 0.9rem; color: var(--text-muted); }
+.breadcrumb a { color: var(--primary); }
+.breadcrumb a:hover { text-decoration: underline; }
+.page-header h1 { font-size: 2.2rem; color: var(--secondary); margin-bottom: 8px; }
+.page-header p { color: var(--text-secondary); } 
+
+/* Filter Bar */
+.filter-bar { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 40px; background: white; padding: 20px 28px; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.filter-categories { display: flex; gap: 10px; flex-wrap: wrap; }
+.filter-btn { padding: 10px 22px; background: var(--bg-light); border: none; border-radius: var(--radius-xl); font-weight: 500; font-size: 0.9rem; color: var(--text-secondary); cursor: pointer; transition: var(--transition); }
+.filter-btn:hover { background: var(--primary-light); color: white; }
+.filter-btn.active { background: var(--primary); color: white; }
+.filter-search { display: flex; gap: 10px; }
+.search-input { padding: 12px 18px; border: 2px solid var(--border); border-radius: var(--radius-xl); width: 250px; font-size: 0.95rem; outline: none; transition: var(--transition); }
+.search-input:focus { border-color: var(--primary); }
+.search-btn { padding: 12px 20px; background: var(--primary); color: white; border: none; border-radius: var(--radius-xl); }
+
+/* Accounts Grid */
+.accounts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.account-card { background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); border: 2px solid transparent; }
+.account-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--primary-light); }
+
+.card-img { height: 150px; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white; position: relative; }
+.card-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, transparent 60%); }
+.card-badge { position: absolute; top: 12px; left: 12px; padding: 5px 12px; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 600; z-index: 1; }
+.card-badge.hot { background: var(--danger); color: white; }
+.card-badge.ready { background: var(--success); color: white; }
+.card-badge.terjual { background: var(--text-muted); color: white; }
+.card-rank { position: absolute; bottom: 12px; left: 16px; color: white; font-weight: 600; font-size: 0.85rem; z-index: 1; }
+.card-content { padding: 18px; }
+.card-game { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
+.card-title { font-size: 1.1rem; font-weight: 700; color: var(--secondary); margin-bottom: 12px; }
+.card-specs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.card-spec { font-size: 0.75rem; padding: 4px 8px; background: var(--bg-light); border-radius: var(--radius-sm); color: var(--text-secondary); }
+.card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border); }
+.card-price { font-size: 1.3rem; font-weight: 700; color: var(--secondary); }
+.card-price small { font-size: 0.75rem; color: var(--text-muted); text-decoration: line-through; }
+.buy-btn { padding: 10px 18px; background: var(--primary); color: white; border-radius: var(--radius-md); font-size: 0.85rem; font-weight: 600; }
+.buy-btn:hover { background: var(--primary-dark); } 
+
+/* Empty State */
+.empty-state { grid-column: 1 / -1; text-align: center; padding: 60px 20px; }
+.empty-state i { font-size: 4rem; color: var(--text-muted); margin-bottom: 20px; }
+.empty-state h3 { color: var(--secondary); margin-bottom: 10px; }
+
+/* Pagination */
+.pagination { display: flex; justify-content: center; gap: 10px; margin-top: 50px; }
+.page-btn { width: 44px; height: 44px; background: white; border: 2px solid var(--border); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--text-secondary); font-weight: 600; transition: var(--transition); }
+.page-btn:hover, .page-btn.active { background: var(--primary); border-color: var(--primary); color: white; }
+
+/* ==================== FOOTER ==================== */
+footer { background: var(--secondary); color: white; padding: 50px 0 20px; }
+.footer-content { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 50px; padding-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.footer-brand h3 { font-size: 1.6rem; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.footer-brand p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px; }
+.social-links { display: flex; gap: 10px; }
+.social-links a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+.social-links a:hover { background: var(--primary); }
+.footer-col h4 { font-size: 1rem; margin-bottom: 18px; color: white; }
+.footer-col ul li { margin-bottom: 12px; }
+.footer-col ul li a { color: var(--text-muted); font-size: 0.9rem; transition: var(--transition); }
+.footer-col ul li a:hover { color: var(--primary); }
+.footer-bottom { padding: 20px 0; text-align: center; color: var(--text-muted); font-size: 0.85rem; }
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) { .accounts-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px) {
+.nav-links { position: fixed; top: 80px; left: -100%; width: 100%; height: calc(100vh - 80px); background: white; flex-direction: column; align-items: center; justify-content: center; transition: var(--transition); }
+.nav-links.active { left: 0; }
+.mobile-toggle { display: block; }
+.accounts-grid { grid-template-columns: repeat(2, 1fr); }
+.filter-bar { flex-direction: column; align-items: stretch; }
+.filter-search { width: 100%; }
+.search-input { flex: 1; }
+.footer-content { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) { .accounts-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+<div class="container">
+<div class="nav-wrap">
+<a href="index.html" class="logo"><div class="logo-icon"><i class="fas fa-gamepad"></i></div>GameVault</a>
+<ul class="nav-links">
+<li><a href="index.html" class="nav-link">Beranda</a></li>
+<li><a href="#accounts" class="nav-link active">Akun</a></li>
+<li><a href="index.html#how-it-works" class="nav-link">Cara Beli</a></li>
+</ul>
+<div class="nav-actions">
+<a href="index.html#contact" class="btn btn-primary">Daftar</a>
+<div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+</div>
+</div>
+</div>
+</header>
+
+<!-- ACCOUNTS PAGE -->
+<section class="accounts-page">
+<div class="container">
+<div class="page-header hidden">
+<div class="breadcrumb">
+<a href="index.html">Beranda</a> <i class="fas fa-chevron-right"></i> <span>Daftar Akun</span>
+</div>
+<h1>Daftar <span class="text-gradient">Akun Game</span></h1>
+<p>Temukan akun game berkualitas dengan harga terbaik. Semua akun verified & garansi.</p>
+</div>
+
+<div class="filter-bar hidden">
+<div class="filter-categories">
+<a href="tess.html" class="filter-btn active" data-filter="all">Semua</a>
+<a href="tess.html?cat=mobile" class="filter-btn" data-filter="mobile">Mobile</a>
+<a href="tess.html?cat=pc" class="filter-btn" data-filter="pc">PC</a>
+<a href="tess.html?cat=fps" class="filter-btn" data-filter="fps">FPS</a>
+<a href="tess.html?cat=moba" class="filter-btn" data-filter="moba">MOBA</a>
+<a href="tess.html?cat=rpg" class="filter-btn" data-filter="rpg" class="filter-btn" data-filter="rpg">RPG</a>
+<a href="tess.html?cat=fighting" class="filter-btn" data-filter="fighting">Fighting</a>
+</div>
+<div class="filter-search">
+<input type="text" class="search-input" placeholder="Cari akun game...">
+<button class="search-btn"><i class="fas fa-search"></i></button>
+</div>
+</div>
+
+<div class="accounts-grid" id="accounts-grid">
+
+<!-- MOBILE GAMES -->
+<div class="account-card hidden" data-game="mobile" data-cat="mobile">
+<div class="card-img" style="background: linear-gradient(135deg, #065f46, #14b8a6);">
+<span class="card-badge ready">✅ READY</span><i class="fas fa-gamepad"></i><span class="card-rank">TOP 1%</span>
+</div>
+<div class="card-content">
+<p class="card-game">Free Fire</p>
+<h3 class="card-title">FF Max Diamond 28000</h3>
+<div class="card-specs">
+<span class="card-spec"><i class="fas fa-gem"></i> 28000</span>
+<span class="card-spec"><i class="fas fa-star"></i> LB</span>
+</div>
+<div class="card-footer">
+<div class="card-price">Rp 199K</div>
+<button class="buy-btn"><i class="fas fa-shopping-cart"></i> Beli</button>
+</div>
+</div>
+</div>
+
+<div class="account-card hidden" data-game="mobile" data-cat="mobile">
+<div class="card-img" style="background: linear-gradient(135deg, #be185d, #f472b6);">
+<span class="card-badge ready">✅ READY</span><i class="fas fa-building"></i><span class="card-rank">TH 15</span>
+</div>
+<div class="card-content">
+<p class="card-game">Clash of Clans</p>
+<h3 class="card-title">COC Max TH 15</h3>
+<div class="card-specs">
+<span class="card-spec"><i class="fas fa-building"></i> TH 15</span>
+<span class="card-spec"><i class="fas fa-shield"></i> Max</span>
+</div>
+<div class="card-footer">
+<div class="card-price">Rp 850K</div>
+<button class="buy-btn"><i class="fas fa-shopping-cart"></i> Beli</button>
+</div>
+</div>
+</div>
+
+<div class="account-card hidden" data-game="mobile" data-cat="mobile">
+<div class="card-img" style="background: linear-gradient(135deg, #1d4ed8, #60a5fa);">
+<span class="card-badge hot">🔥 HOT</span><i class="fas fa-crown"></i><span class="card-rank">7000+</span>
+</div>
+<div class="card-content">
+<p class="card-game">Clash Royale</p>
+<h3 class="card-title">CR Mega King</h3>
+<div class="card-specs">
+<span class="card-spec"><i class="fas fa-crown"></i> 7500</span>
+<span class="card-spec"><i class="fas fa-layer-group"></i> Max</span>
+</div>
+<div class="card-footer">
+<div class="card-price">Rp 550K <small>Rp 800K</small></div>
+<button class="buy-btn"><i class="fas fa-shopping-cart"></i> Beli</button>
+</div>
+</div>
+</div>
+
+<!-- MOBA GAMES -->
+<div class="account-card hidden" data-game="moba" data-cat="moba">
+<div class="card-img" style="background: linear-gradient(135deg, #7c3aed, #a78bfa);">
+<span class="card-badge hot">🔥 HOT</span><i class="fas fa-crown"></i><span class="card-rank">MYTHIC</span>
+</div>
+<div class="card-content">
+<p class="card-game">Mobile Legends</p>
+<h3 class="card-title">MLBB Mythic Glory</h3>
+<div class="card-specs">
+<span class="card-spec"><i class="fas fa-trophy"></i> Mythic</span>
+<span class="card-spec"><i class="fas fa-gem"></i> 3500</span>
+</div>
+<div class="card-footer">
+<div class="card-price">Rp 650K <small>Rp 1.2JT</small></div>
+<button class="buy-btn"><i class="fas fa-shopping-cart"></i> Beli</button>
+</div>
+</div>
+</div>
+
+<div class="account-card hidden" data-game="moba" data-cat="moba">
+<div class="card-img" style="background: linear-gradient(135deg, #059669, #10b981);">
+<span class="card-badge ready">✅ READY</span><i class="fas fa-crown"></i><span class="card-rank">EPIC</span>
+</div>
+<div class="card-content">
+<p class="card-game">Mobile Legends</p>
+<h3 class="card-title">MLBB 320 Skin</h3>
+<div class="card-specs">
+<span class="card-spec"><i class="fas fa-box"></i> 320 Skin</span>
+<span class="card-spec"><i class="fas fa-user"></i> 32 Hero</span>
+</div>
+<div class="card-footer">
+<div class="card-price">Rp 450K</div>
+<button class="buy-btn"><i class="fas fa-shopping-cart"></i> Beli</button>
+</div>
+</div>
+</div>
+
+<div class="account-card hidden" data-game="moba" data-cat="moba">
+<div class="card-img" style="background: linear-gradient(135deg, #dc2626, #f87171);">
+<span class="card-badge ready">✅ READY</span><i class="fas fa-chess"></i><span class="card-rank">LEGEND</span>
+</div>
+<div class="card-content">
+<p class="card-game">Arena of Valor</p>
+<h3 class="card-title">AoV Legend</h3>
+<div class="card-specs">
+<span class="card-spec"><i class="fas fa-crown"></i> Legend</span>
+<span class="card-spec"><i class="fas fa-gem"></i> 5000</span>
+</div>
+<div class="card-footer">
+<div class="card-price">Rp 750K</div>
+<button class="buy-btn"><i class="fas fa-shopping-cart"></i> Beli</button>
+</div>
+</div>
+</div>
+
+<div class="account-card hidden" data-game="moba" data-cat="moba">
+<div class="card-img" style="background: linear-gradient(135deg, #7f1d1d, #c026d3);">
+<span class="card-badge ready">✅ READY</span><i class="fas fa-dragon"></i><span class="card-rank">LEGEND</span>
+</div>
+<div class="card-content">
+<p class="card-game">League of Legends: Wild Rift</p>
+<h3 class="card-title">WR Diamond</h3>
+<div class="card-specs">
+<span class="card-spec"><i class="fas fa-certificate"></i> Diamond</span>
+<span class="card-spec"><i class="fas fa-gem"></i> 2000</span>
+</div>
+<div class="card-footer">
+<div class="card-price">Rp 550K</div>
+<button class="buy-btn"><i class="fas fa-shopping-cart"></i> Beli</button>
+</div>
+</div>
+</div>
+
+<!-- RPG GAMES -->
+<div class="account-card hidden" data-game="rpg" data-cat="rpg">
+<div class="card-img" style="background: linear-gradient(135deg, #4c1d95, #8b5cf6);">
+<span class="card-badge hot">🔥 HOT</span><i class="fas fa-dragon"></i><span class="card-rank">AR 60</span>
+</div>
+<div class="card-content">
+<p class="card-game">Genshin Impact</p>
+<h3 class="card-title">Genshin Full 5⭐</h3>
+<div class="card-specs">
+<span class="card-spec"><i class="fas fa-star"></i> 5⭐x25</span>
+<span class="card-spec"><i class="fas fa-gem"></i> 100K</span>
+</div>
+<div class="card-footer">
+<div class="card-price">Rp 1.8JT <small>Rp 3JT</small></div>
+<button class="buy-btn"><i class="fas fa-shopping-cart"></i> Beli</button>
+</div>
+</div>
+</div>
+
+<div class="account-card hidden" data-game="rpg" data-cat="rpg">
+<div class="card-img" style="background: linear-gradient(135deg, #92400e, #d97706);">
+<span class="card-badge ready">✅ READY</span><i class="fas fa-dragon"></i><span class="card-rank">LEVEL 90</span>
+</div>
+<div class="card-content">
+<p class="card-game">Seven Deadly Sins</p>
+<h3 class="card-title">SDS Global Hero</h3>
+<div class="card-specs">
+<span class="card-spec"><i class="fas fa-crown"></i> lvl 90</span>
+<span class="card-spec"><i class="fas fa-gem"></i> 500K</span>
+</div>
+<div class="card-footer">
+<div class="card-price">Rp 650K</div>
+<button class="buy-btn"><i class="fas fa-shopping-cart"></i> Beli</button>
+</div>
+</div>
+</div>
+
+<!-- FPS GAMES -->
+<div class="account-card hidden" data-game="fps" data-cat="fps">
+<div class="card-img" style="background: linear-gradient(135deg, #7f1d1d, #ef4444);">
+<span class="card-badge hot">🔥 HOT</span><i class="fas fa-crosshairs"></i><span class="card-rank">CROWN</span>
+</div>
+<div class="card-content">
+<p class="card-game">PUBG Mobile</p>
+<h3 class="card-title">PUBG Crown Elite</h3>
+<div class="card-specs">
+<span class="card-spec"><i class="fas fa-medal"></i> Crown</span>
+<span class="card-spec"><i class="fas fa-coins"></i> 100K UC</span>
+</div>
+<div class="card-footer">
+<div class="card-price">Rp 550K <small>Rp 900K</small></div>
+<button class="buy-btn"><i class="fas fa-shopping-cart"></i> Beli</button>
+</div>
+</div>
+</div>
+
+<div class="account-card hidden" data-game="fps" data-cat="fps">
+<div class="card-img" style="background: linear-gradient(135deg, #1e3a8a, #3b82f6);">
+<span class="card-badge ready">✅ READY</span><i class="fas fa-crosshairs"></i><span class="card-rank">MAX</span>
+</div>
+<div class="card-content">
+<p class="card-game">Call of Duty Mobile</p>
+<h3 class="card-title">CODM Max Level</h3>
+<div class="card-specs">
+<span class="card-spec"><i class="fas fa-star"></i> MAX</span>
+<span class="card-spec"><i class="fas fa-gun"></i> All</span>
+</div>
+<div class="card-footer">
+<div class="card-price">Rp 750K</div>
+<button class="buy-btn"><i class="fas fa-shopping-cart"></i> Beli</button>
+</div>
+</div>
+</div>
+
+<div class="account-card hidden" data-game="fps" data-cat="fps">
+<div class="card-img" style="background: linear-gradient(135deg, #0c4a6e, #06b6d4);">
+<span class="card-badge ready">✅ READY</span><i class="fas fa-crosshairs"></i><span class="card-rank">RADIANT</span>
+</div>
+<div class="card-content">
+<p class="card-game">Valorant</p>
+<h3 class="card-title">Valorant Radiant</h3>
+<div class="card-specs">
+<span class="card-spec"><i class="fas fa-certificate"></i> Radiant</span>
+<span class="card-spec"><i class="fas fa-gun"></i> All Skin</span>
+</div>
+<div class="card-footer">
+<div class="card-price">Rp 2.5JT</div>
+<button class="buy-btn"><i class="fas fa-shopping-cart"></i> Beli</button>
+</div>
+</div>
+</div>
+
+<!-- PC GAMES -->
+<div class="account-card hidden" data-game="pc" data-cat="pc">
+<div class="card-img" style="background: linear-gradient(135deg, #1e293b, #475569);">
+<span class="card-badge ready">✅ READY</span><i class="fas fa-desktop"></i><span class="card-rank">DIAMOND</span>
+</div>
+<div class="card-content">
+<p class="card-game">League of Legends</p>
+<h3 class="card-title">LOL Diamond</h3>
+<div class="card-specs">
+<span class="card-spec"><i class="fas fa-certificate"></i> Diamond</span>
+<span class="card-spec"><i class="fas fa-gem"></i> 5000 RP</span>
+</div>
+<div class="card-footer">
+<div class="card-price">Rp 750K</div>
+<button class="buy-btn"><i class="fas fa-shopping-cart"></i> Beli</button>
+</div>
+</div>
+</div>
+
+<div class="account-card hidden" data-game="pc" data-cat="pc">
+<div class="card-img" style="background: linear-gradient(135deg, #0f172a, #334155);">
+<span class="card-badge ready">✅ READY</span><i class="fas fa-desktop"></i><span class="card-rank">200+ GAMES</span>
+</div>
+<div class="card-content">
+<p class="card-game">Steam</p>
+<h3 class="card-title">Steam Premium</h3>
+<div class="card-specs">
+<span class="card-spec"><i class="fas fa-gamepad"></i> 200+ Games</span>
+<span class="card-spec"><i class="fas fa-id-card"></i> Full Acc</span>
+</div>
+<div class="card-footer">
+<div class="card-price">Rp 1.5JT</div>
+<button class="buy-btn"><i class="fas fa-shopping-cart"></i> Beli</button>
+</div>
+</div>
+</div>
+
+<!-- FIGHTING GAMES -->
+<div class="account-card hidden" data-game="fighting" data-cat="fighting">
+<div class="card-img" style="background: linear-gradient(135deg, #991b1b, #f87171);">
+<span class="card-badge ready">✅ READY</span><i class="fas fa-fist-raised"></i><span class="card-rank">MAX</span>
+</div>
+<div class="card-content">
+<p class="card-game">Street Fighter 6</p>
+<h3 class="card-title">SF6 Ultimate</h3>
+<div class="card-specs">
+<span class="card-spec"><i class="fas fa-trophy"></i> Master</span>
+<span class="card-spec"><i class="fas fa-user"></i> All</span>
+</div>
+<div class="card-footer">
+<div class="card-price">Rp 450K</div>
+<button class="buy-btn"><i class="fas fa-shopping-cart"></i> Beli</button>
+</div>
+</div>
+</div>
+
+<div class="account-card hidden" data-game="fighting" data-cat="fighting">
+<div class="card-img" style="background: linear-gradient(135deg, #1e40af, #60a5fa);">
+<span class="card-badge ready">✅ READY</span><i class="fas fa-fist-raised"></i><span class="card-rank">ULTIMATE</span>
+</div>
+<div class="card-content">
+<p class="card-game">Tekken 8</p>
+<h3 class="card-title">Tekken 8 Pro</h3>
+<div class="card-specs">
+<span class="card-spec"><i class="fas fa-crown"></i> Tekken God</span>
+<span class="card-spec"><i class="fas fa-user"></i> All</span>
+</div>
+<div class="card-footer">
+<div class="card-price">Rp 550K</div>
+<button class="buy-btn"><i class="fas fa-shopping-cart"></i> Beli</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- PAGINATION -->
+<div class="pagination hidden">
+<a href="#" class="page-btn active">1</a>
+<a href="#" class="page-btn">2</a>
+<a href="#" class="page-btn">3</a>
+<a href="#" class="page-btn"><i class="fas fa-chevron-right"></i></a>
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="footer-content">
+<div class="footer-brand">
+<h3><div class="logo-icon"><i class="fas fa-gamepad"></i></div>GameVault</h3>
+<p>Marketplace akun game terpercaya Indonesia.</p>
+<div class="social-links">
+<a href="#"><i class="fab fa-whatsapp"></i></a>
+<a href="https://www.instagram.com/ahdiyat22?igsh=dGM3aW5sMTk1bHdt"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-tiktok"></i></a>
+</div>
+</div>
+<div class="footer-col">
+<h4>Kategori</h4>
+<ul>
+<li><a href="accounts.html?cat=moba">Mobile Legends</a></li>
+<li><a href="accounts.html?cat=mobile">Free Fire</a></li>
+<li><a href="accounts.html?cat=fps">PUBG Mobile</a></li>
+<li><a href="accounts.html?cat=rpg">Genshin</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Link</h4>
+<ul>
+<li><a href="index.html">Beranda</a></li>
+<li><a href="index.html#how-it-works">Cara Beli</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Kontak</h4>
+<ul>
+<li><a href="#"><i class="fab fa-whatsapp"></i> +62881037898183</a></li>
+<li><a href="#"><i class="fas fa-envelope"></i> halidahdiyat@gmail.com</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2024 GameVault. All rights reserved.</p>
+</div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+const header = document.querySelector('header');
+const mobileToggle = document.querySelector('.mobile-toggle');
+const navLinks = document.querySelector('.nav-links');
+const filterBtns = document.querySelectorAll('.filter-btn');
+const accountCards = document.querySelectorAll('.account-card');
+const searchInput = document.querySelector('.search-input');
+const accountsGrid = document.getElementById('accounts-grid');
+
+// Header scroll
+window.addEventListener('scroll', () => {
+header.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu
+mobileToggle.addEventListener('click', () => {
+navLinks.classList.toggle('active');
+mobileToggle.innerHTML = navLinks.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+});
+
+// Get URL params
+const urlParams = new URLSearchParams(window.location.search);
+const currentCat = urlParams.get('cat');
+
+// Set active filter
+if (currentCat) {
+filterBtns.forEach(btn => {
+btn.classList.remove('active');
+if (btn.dataset.filter === currentCat) {
+btn.classList.add('active');
+}
+filterAccounts(currentCat);
+});
+}
+
+// Filter function
+function filterAccounts(category) {
+let count = 0;
+accountCards.forEach(card => {
+if (category === 'all' || card.dataset.cat === category) {
+card.style.display = 'block';
+count++;
+} else {
+card.style.display = 'none';
+}
+});
+document.getElementById('accounts-grid').innerHTML = count === 0 ? '<div class="empty-state"><i class="fas fa-search"></i><h3>Akun tidak ditemukan</h3></div>' : '';
+}
+
+// Filter click
+filterBtns.forEach(btn => {
+btn.addEventListener('click', () => {
+filterBtns.forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+const filter = btn.dataset.filter;
+if (filter === 'all') {
+accountCards.forEach(card => card.style.display = 'block');
+} else {
+accountCards.forEach(card => {
+card.style.display = card.dataset.cat === filter ? 'block' : 'none';
+});
+}
+});
+});
+
+// Search
+searchInput.addEventListener('input', (e) => {
+const search = e.target.value.toLowerCase();
+accountCards.forEach(card => {
+const title = card.querySelector('.card-title').textContent.toLowerCase();
+const game = card.querySelector('.card-game').textContent.toLowerCase();
+card.style.display = (title.includes(search) || game.includes(search)) ? 'block' : 'none';
+});
+});
+
+// Animation
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) entry.target.classList.add('show');
+});
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

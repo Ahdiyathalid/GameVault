@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Gratis - GameVault</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ==================== VARIABLES (SAMA DENGAN MAIN) ==================== */
+:root {
+    --primary: #8b5cf6;
+    --primary-dark: #7c3aed;
+    --primary-light: #a78bfa;
+    --accent: #f59e0b;
+    --accent-hover: #d97706;
+    --success: #10b981;
+    --danger: #ef4444;
+    --secondary: #0f172a;
+    --bg-light: #f8fafc;
+    --bg-dark: #1e1b4b;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    --bg-card: #ffffff;
+    --border: #e2e8f0;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+    --shadow-xl: 0 20px 50px rgba(0,0,0,0.15);
+    --shadow-glow: 0 0 40px rgba(139,92,246,0.25);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 24px;
+    --radius-xl: 50px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--bg-light); color: var(--text-primary); line-height: 1.7; overflow-x: hidden; }
+h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; font-weight: 700; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; }
+button { cursor: pointer; }
+
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; font-size: 1rem; font-weight: 600; border-radius: var(--radius-xl); cursor: pointer; border: none; transition: var(--transition); }
+.btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; box-shadow: 0 4px 20px rgba(139,92,246,0.4); }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(139,92,246,0.5); }
+.btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+.btn-outline:hover { background: var(--primary); color: white; }
+.text-gradient { background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hidden { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+.show { opacity: 1; transform: translateY(0); }
+.section-title { text-align: center; margin-bottom: 50px; }
+.section-title h2 { font-size: 2.5rem; margin-bottom: 12px; color: var(--secondary); }
+.section-title p { font-size: 1.1rem; color: var(--text-secondary); }
+
+/* ==================== HEADER (SAMA) ==================== */
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 16px 0; transition: var(--transition); }
+header.scrolled { background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); padding: 10px 0; box-shadow: var(--shadow-sm); }
+.nav-wrap { display: flex; align-items: center; justify-content: space-between; background: white; padding: 12px 32px; border-radius: var(--radius-xl); box-shadow: var(--shadow-md); }
+.logo { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; font-weight: 800; color: var(--primary); font-family: 'Outfit', sans-serif; }
+.logo-icon { width: 42px; height: 42px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; }
+.nav-links { display: flex; gap: 28px; }
+.nav-link { font-weight: 500; color: var(--text-secondary); position: relative; padding: 8px 0; }
+.nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 3px; background: var(--primary); border-radius: 10px; transition: var(--transition); }
+.nav-link:hover, .nav-link.active { color: var(--primary); }
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+.nav-actions { display: flex; gap: 14px; align-items: center; }
+.mobile-toggle { display: none; font-size: 1.4rem; cursor: pointer; }
+
+/* ==================== REGISTER PAGE ==================== */
+.register-page { padding-top: 140px; padding-bottom: 80px; min-height: 100vh; }
+
+.register-header { text-align: center; margin-bottom: 50px; }
+.breadcrumb { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; font-size: 0.9rem; color: var(--text-muted); }
+.breadcrumb a { color: var(--primary); }
+.register-header h1 { font-size: 2.5rem; color: var(--secondary); margin-bottom: 12px; }
+.register-header p { color: var(--text-secondary); font-size: 1.1rem; }
+
+/* Register Card */
+.register-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; max-width: 1000px; margin: 0 auto; }
+
+.register-card { background: white; padding: 50px; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+.register-card h3 { font-size: 1.5rem; margin-bottom: 30px; text-align: center; color: var(--secondary); }
+
+.form-group { margin-bottom: 24px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-primary); }
+.form-input { width: 100%; padding: 14px 18px; border: 2px solid var(--border); border-radius: var(--radius-md); font-size: 1rem; outline: none; transition: var(--transition); }
+.form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(139,92,246,0.1); }
+.form-input::placeholder { color: var(--text-muted); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.terms { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 24px; }
+.terms input { margin-top: 4px; }
+.terms label { font-size: 0.9rem; color: var(--text-secondary); }
+.terms a { color: var(--primary); }
+
+.submit-btn { width: 100%; padding: 16px; font-size: 1.1rem; }
+
+/* Benefits Card */
+.benefits-card { background: linear-gradient(135deg, var(--secondary), var(--bg-dark)); padding: 40px; border-radius: var(--radius-lg); color: white; }
+.benefits-card h3 { font-size: 1.5rem; margin-bottom: 30px; color: white; }
+.benefit-item { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.benefit-icon { width: 50px; height: 50px; background: rgba(255,255,255,0.15); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--accent); flex-shrink: 0; }
+.benefit-text h4 { font-size: 1.1rem; margin-bottom: 4px; color: white; }
+.benefit-text p { font-size: 0.9rem; color: var(--text-muted); }
+
+/* Login Link */
+.login-link { text-align: center; margin-top: 24px; color: var(--text-secondary); }
+.login-link a { color: var(--primary); font-weight: 600; }
+.login-link a:hover { text-decoration: underline; }
+
+/* Alert */
+.alert { padding: 16px 20px; border-radius: var(--radius-md); margin-bottom: 24px; display: none; }
+.alert.success { background: rgba(16, 185, 129, 0.1); color: var(--success); border: 1px solid var(--success); display: flex; align-items: center; gap: 12px; }
+.alert.error { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid var(--danger); display: flex; align-items: center; gap: 12px; }
+
+/* ==================== FOOTER ==================== */
+footer { background: var(--secondary); color: white; padding: 50px 0 20px; }
+.footer-content { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 50px; padding-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.footer-brand h3 { font-size: 1.6rem; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.footer-brand p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px; }
+.social-links { display: flex; gap: 10px; }
+.social-links a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+.social-links a:hover { background: var(--primary); }
+.footer-col h4 { font-size: 1rem; margin-bottom: 18px; color: white; }
+.footer-col ul li { margin-bottom: 12px; }
+.footer-col ul li a { color: var(--text-muted); font-size: 0.9rem; transition: var(--transition); }
+.footer-col ul li a:hover { color: var(--primary); }
+.footer-bottom { padding: 20px 0; text-align: center; color: var(--text-muted); font-size: 0.85rem; }
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+.nav-links { position: fixed; top: 80px; left: -100%; width: 100%; height: calc(100vh - 80px); background: white; flex-direction: column; align-items: center; justify-content: center; transition: var(--transition); }
+.nav-links.active { left: 0; }
+.mobile-toggle { display: block; }
+.register-wrapper { grid-template-columns: 1fr; }
+.form-row { grid-template-columns: 1fr; }
+.benefits-card { display: none; }
+.footer-content { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+.register-card { padding: 30px 20px; }
+.footer-content { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+<div class="container">
+<div class="nav-wrap">
+<a href="index.html" class="logo"><div class="logo-icon"><i class="fas fa-gamepad"></i></div>GameVault</a>
+<ul class="nav-links">
+<li><a href="index.html" class="nav-link">Beranda</a></li>
+<li><a href="tess.html" class="nav-link">Akun</a></li>
+<li><a href="index.html#how-it-works" class="nav-link">Cara Beli</a></li>
+</ul>
+<div class="nav-actions">
+<div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+</div>
+</div>
+</div>
+</header>
+
+<!-- REGISTER PAGE -->
+<section class="register-page">
+<div class="container">
+<div class="register-header hidden">
+<div class="breadcrumb">
+<a href="game.html">Beranda</a> <i class="fas fa-chevron-right"></i> <span>Daftar Gratis</span>
+</div>
+<h1>Daftar <span class="text-gradient">Gratis</span></h1>
+<p>Daftar sekarang untuk mendapatkan akses lebih banyak.</p>
+</div>
+
+<div class="register-wrapper">
+<!-- Register Form -->
+<div class="register-card hidden">
+<h3>Buat Akun Baru</h3>
+
+<div class="alert success" id="alert-success">
+<i class="fas fa-check-circle"></i>
+<span>Pendaftaran berhasil! Selamat datang di GameVault.</span>
+</div>
+
+<div class="alert error" id="alert-error">
+<i class="fas fa-exclamation-circle"></i>
+<span>Mohon lengkapi semua data dengan benar.</span>
+</div>
+
+<form id="register-form">
+<div class="form-group">
+<label>Nama Lengkap</label>
+<input type="text" class="form-input" placeholder="Masukkan nama lengkap Anda" id="name" required>
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" class="form-input" placeholder="contoh@email.com" id="email" required>
+</div>
+
+<div class="form-group">
+<label>Nomor WhatsApp</label>
+<input type="tel" class="form-input" placeholder="6281234567890" id="phone" required>
+</div>
+
+<div class="form-row">
+<div class="form-group">
+<label>Password</label>
+<input type="password" class="form-input" placeholder="Min. 6 karakter" id="password" required>
+</div>
+<div class="form-group">
+<label>Konfirmasi Password</label>
+<input type="password" class="form-input" placeholder="Ketik ulang password" id="confirm-password" required>
+</div>
+</div>
+
+<div class="form-group">
+<label>Referral Code (Opsional)</label>
+<input type="text" class="form-input" placeholder="Masukkan kode referral jika ada" id="referral">
+</div>
+
+<div class="terms">
+<input type="checkbox" id="terms" required>
+<label for="terms">Saya setuju dengan <a href="#">Syarat & Ketentuan</a> dan <a href="#">Kebijakan Privasi</a></label>
+</div>
+
+<button type="submit" class="btn btn-primary submit-btn">
+<i class="fas fa-user-plus"></i> Daftar Sekarang
+</button>
+</form>
+
+
+</div>
+
+<!-- Benefits -->
+<div class="benefits-card hidden">
+<h3>Keuntungan Daftar Gratis</h3>
+
+<div class="benefit-item">
+<div class="benefit-icon"><i class="fas fa-bell"></i></div>
+<div class="benefit-text">
+<h4>Notifikasi Akun Baru</h4>
+<p>Dapatkan notifikasi langsung saat akun game favorit masuk.</p>
+</div>
+</div>
+
+<div class="benefit-item">
+<div class="benefit-icon"><i class="fas fa-percentage"></i></div>
+<div class="benefit-text">
+<h4>Diskon Eksklusif</h4>
+<p>Akses harga khusus anggota dengan diskon hingga 20%.</p>
+</div>
+</div>
+
+<div class="benefit-item">
+<div class="benefit-icon"><i class="fas fa-gift"></i></div>
+<div class="benefit-text">
+<h4>Bonus Saldo</h4>
+<p>apatkan bonus saldo untuk pembelian pertama.</p>
+</div>
+</div>
+<div class="benefit-item">
+<div class="benefit-icon"><i class="fas fa-headset"></i></div>
+<div class="benefit-text">
+<h4>Prioritas Support</h4>
+<p>Dapatkan CS prioritas untuk membantu Anda.</p>
+</div>
+</div>
+
+<div class="benefit-item">
+<div class="benefit-icon"><i class="fas fa-history"></i></div>
+<div class="benefit-text">
+<h4>Riwayat Pembelian</h4>
+<p>Simpan semua riwayat transaksi dengan mudah.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="footer-content">
+<div class="footer-brand">
+<h3><div class="logo-icon"><i class="fas fa-gamepad"></i></div>GameVault</h3>
+<p>Marketplace akun game terpercaya Indonesia.</p>
+<div class="social-links">
+<a href="#"><i class="fab fa-whatsapp"></i></a>
+<a href="https://www.instagram.com/ahdiyat22?igsh=dGM3aW5sMTk1bHdt"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-tiktok"></i></a>
+</div>
+</div>
+<div class="footer-col">
+<h4>Kategori</h4>
+<ul>
+<li><a href="tess.html?cat=moba">Mobile Legends</a></li>
+<li><a href="tess.html?cat=mobile">Free Fire</a></li>
+<li><a href="tess.html?cat=fps">PUBG Mobile</a></li>
+<li><a href="tess.html?cat=rpg">Genshin Impact</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Link</h4>
+<ul>
+<li><a href="index.html">Beranda</a></li>
+<li><a href="tess.html">Akun</a></li>
+<li><a href="index.html#how-it-works">Cara Beli</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Kontak</h4>
+<ul>
+<li><a href="#"><i class="fab fa-whatsapp"></i> +62881037898183</a></li>
+<li><a href="#"><i class="fas fa-envelope"></i> halidahdiyat@gmail.com</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2024 GameVault. All rights reserved.</p>
+</div>
+</div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+// Get elements
+const form = document.getElementById('register-form');
+const alertSuccess = document.getElementById('alert-success');
+const alertError = document.getElementById('alert-error');
+const nameInput = document.getElementById('name');
+const emailInput = document.getElementById('email');
+const phoneInput = document.getElementById('phone');
+const passwordInput = document.getElementById('password');
+const confirmPasswordInput = document.getElementById('confirm-password');
+
+// Header scroll
+window.addEventListener('scroll', () => {
+document.querySelector('header').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu
+document.querySelector('.mobile-toggle').addEventListener('click', () => {
+document.querySelector('.nav-links').classList.toggle('active');
+});
+
+// Form submission
+form.addEventListener('submit', (e) => {
+e.preventDefault();
+
+// Get values
+const name = nameInput.value.trim();
+const email = emailInput.value.trim();
+const phone = phoneInput.value.trim();
+const password = passwordInput.value;
+const confirmPassword = confirmPasswordInput.value;
+
+// Validation
+if (!name || !email || !phone || !password) {
+showAlert('error');
+return;
+}
+
+if (password !== confirmPassword) {
+alertError.innerHTML = '<i class="fas fa-exclamation-circle"></i><span>Password tidak cocok. Silakan coba lagi.</span>';
+showAlert('error');
+return;
+}
+
+if (password.length < 6) {
+alertError.innerHTML = '<i class="fas fa-exclamation-circle"></i><span>Password minimal 6 karakter.</span>';
+showAlert('error');
+return;
+}
+
+// Email validation
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+if (!emailRegex.test(email)) {
+alertError.innerHTML = '<i class="fas fa-exclamation-circle"></i><span>Format email tidak valid.</span>';
+showAlert('error');
+return;
+}
+
+// Simpan ke localStorage (dummy)
+// localStorage.setItem('user', JSON.stringify({name, email, phone}));
+
+// Success
+alertError.style.display = 'none';
+showAlert('success');
+
+// Reset form
+form.reset();
+
+// Redirect after 2 seconds
+setTimeout(() => {
+window.location.href = 'index.html';
+}, 2000);
+});
+
+function showAlert(type) {
+if (type === 'success') {
+alertError.style.display = 'none';
+alertSuccess.style.display = 'flex';
+} else {
+alertSuccess.style.display = 'none';
+alertError.style.display = 'flex';
+}
+}
+
+// Animation
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) entry.target.classList.add('show');
+});
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameVault - Marketplace Akun Game Terpercaya</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ==================== VARIABLES ==================== */
+:root {
+    --primary: #8b5cf6;
+    --primary-dark: #7c3aed;
+    --primary-light: #a78bfa;
+    --accent: #f59e0b;
+    --accent-hover: #d97706;
+    --success: #10b981;
+    --danger: #ef4444;
+    --secondary: #0f172a;
+    --bg-light: #f8fafc;
+    --bg-dark: #1e1b4b;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    --bg-card: #ffffff;
+    --border: #e2e8f0;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+    --shadow-xl: 0 20px 50px rgba(0,0,0,0.15);
+    --shadow-glow: 0 0 40px rgba(139,92,246,0.25);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 24px;
+    --radius-xl: 50px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==================== RESET ==================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--bg-light); color: var(--text-primary); line-height: 1.7; overflow-x: hidden; }
+h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; font-weight: 700; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; }
+button { cursor: pointer; }
+
+/* ==================== UTILITIES ==================== */
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 100px 0; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; font-size: 1rem; font-weight: 600; border-radius: var(--radius-xl); cursor: pointer; border: none; transition: var(--transition); }
+.btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; box-shadow: 0 4px 20px rgba(139,92,246,0.4); }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(139,92,246,0.5); }
+.btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+.btn-outline:hover { background: var(--primary); color: white; }
+.btn-accent { background: var(--accent); color: white; }
+.btn-accent:hover { background: var(--accent-hover); transform: translateY(-3px); }
+.text-gradient { background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.section-title { text-align: center; margin-bottom: 60px; }
+.section-title h2 { font-size: 3rem; margin-bottom: 16px; color: var(--secondary); }
+.section-title p { font-size: 1.15rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
+.hidden { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+.show { opacity: 1; transform: translateY(0); }
+
+/* ==================== HEADER ==================== */
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 16px 0; transition: var(--transition); }
+header.scrolled { background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); padding: 10px 0; box-shadow: var(--shadow-sm); }
+.nav-wrap { display: flex; align-items: center; justify-content: space-between; background: white; padding: 12px 32px; border-radius: var(--radius-xl); box-shadow: var(--shadow-md); }
+.logo { display: flex; align-items: center; gap: 12px; font-size: 1.6rem; font-weight: 800; color: var(--primary); font-family: 'Outfit', sans-serif; }
+.logo-icon { width: 48px; height: 48px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem; }
+.nav-links { display: flex; gap: 32px; }
+.nav-link { font-weight: 500; color: var(--text-secondary); position: relative; padding: 8px 0; }
+.nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 3px; background: var(--primary); border-radius: 10px; transition: var(--transition); }
+.nav-link:hover, .nav-link.active { color: var(--primary); }
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+.nav-actions { display: flex; gap: 16px; align-items: center; }
+.badge-notif { position: relative; }
+.badge-notif::after { content: ''; position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; background: var(--danger); border-radius: 50%; border: 2px solid white; }
+.mobile-toggle { display: none; font-size: 1.5rem; cursor: pointer; }
+
+/* ==================== HERO ==================== */
+.hero { min-height: 100vh; display: flex; align-items: center; padding-top: 120px; position: relative; overflow: hidden; background: linear-gradient(180deg, var(--bg-light) 0%, #ede9fe 100%); }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(139,92,246,0.2), transparent 60%), radial-gradient(ellipse 50% 40% at 85% 70%, rgba(245,158,11,0.15), transparent 50%); z-index: -1; }
+.hero-glow { position: absolute; width: 700px; height: 700px; background: radial-gradient(circle, rgba(139,92,246,0.15), transparent 70%); top: -250px; right: -150px; animation: pulse 10s ease-in-out infinite; z-index: -1; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+.hero-content { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 80px; align-items: center; }
+.hero-text h1 { font-size: 4rem; line-height: 1.15; color: var(--secondary); margin-bottom: 24px; }
+.hero-text h1 span { display: block; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-text p { font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 36px; max-width: 540px; }
+.hero-features { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 40px; }
+.hero-feature { display: flex; align-items: center; gap: 10px; padding: 12px 20px; background: white; border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); font-weight: 500; }
+.hero-feature i { color: var(--success); }
+.hero-btns { display: flex; gap: 16px; }
+.hero-stats { display: flex; gap: 50px; padding-top: 40px; border-top: 1px solid var(--border); }
+.hero-stat h3 { font-size: 2.4rem; color: var(--secondary); }
+.hero-stat p { color: var(--text-muted); font-size: 0.9rem; }
+
+/* HERO VISUAL - GAME ACCOUNT PREVIEW */
+.hero-visual { position: relative; }
+.game-card-preview { background: white; border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-lg), var(--shadow-glow); transform: perspective(1200px) rotateY(-6deg) rotateX(3deg); transition: var(--transition); }
+.game-card-preview:hover { transform: perspective(1200px) rotateY(0deg) rotateX(0deg); }
+.game-header { display: flex; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+.game-icon-large { width: 64px; height: 64px; background: linear-gradient(135deg, #6366f1, #8b5cf6); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem; }
+.game-info h3 { font-size: 1.3rem; color: var(--secondary); }
+.game-info p { color: var(--text-muted); font-size: 0.9rem; }
+.account-details { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.acc-stat-box { background: var(--bg-light); padding: 16px; border-radius: var(--radius-md); text-align: center; }
+.acc-stat-box h4 { font-size: 1.4rem; color: var(--primary); margin-bottom: 4px; }
+.acc-stat-box p { font-size: 0.8rem; color: var(--text-muted); }
+.price-tag { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+.price-tag .price { font-size: 1.8rem; font-weight: 800; color: var(--secondary); font-family: 'Outfit', sans-serif; }
+.price-tag .original { font-size: 1rem; text-decoration: line-through; color: var(--text-muted); }
+.floating-deal { position: absolute; top: -30px; right: -20px; background: linear-gradient(135deg, var(--accent), var(--accent-hover)); padding: 12px 24px; border-radius: var(--radius-xl); color: white; font-weight: 700; animation: floatBadge 4s ease-in-out infinite; box-shadow: var(--shadow-md); }
+@keyframes floatBadge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* ==================== GAME CATEGORIES ==================== */
+.categories { background: white; }
+.categories-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+.category-card { background: var(--bg-light); padding: 24px 16px; border-radius: var(--radius-md); text-align: center; transition: var(--transition); cursor: pointer; }
+.category-card:hover, .category-card.active { background: var(--primary); color: white; transform: translateY(-5px); }
+.category-icon { width: 56px; height: 56px; background: white; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 1.5rem; color: var(--primary); transition: var(--transition); }
+.category-card:hover .category-icon, .category-card.active .category-icon { background: white; color: var(--primary); }
+.category-card h4 { font-size: 0.95rem; margin-bottom: 4px; }
+.category-card p { font-size: 0.8rem; opacity: 0.7; }
+
+/* ==================== FEATURED ACCOUNTS ==================== 
+.featured { background: var(--bg-light); }
+.accounts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.account-card { background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); position: relative; }
+.account-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+.card-badge { position: absolute; top: 16px; left: 16px; padding: 6px 14px; border-radius: var(--radius-xl); font-size: 0.8rem; font-weight: 600; }
+.badge-hot { background: var(--danger); color: white; }
+.badge-new { background: var(--success); color: white; }
+.badge-discount { background: var(--accent); color: white; }
+.card-image { height: 180px; background: linear-gradient(135deg, #1e1b4b, #4c1d95); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; position: relative; }
+.card-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.6) 0%, transparent 100%); }
+.card-rank { position: absolute; bottom: 12px; left: 16px; color: white; font-weight: 600; font-size: 0.9rem; }
+.card-content { padding: 20px; }
+.card-content h3 { font-size: 1.2rem; margin-bottom: 8px; color: var(--secondary); }
+.card-game { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; }
+.card-stats { display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.card-stats span { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--text-secondary); }
+.card-footer { display: flex; justify-content: space-between; align-items: center; }
+.card-price { font-size: 1.5rem; font-weight: 700; color: var(--secondary); font-family: 'Outfit', sans-serif; }
+.card-price small { font-size: 0.85rem; font-weight: 400; color: var(--text-muted); text-decoration: line-through; margin-left: 6px; }
+.card-btn { padding: 10px 20px; background: var(--primary); color: white; border-radius: var(--radius-md); font-size: 0.9rem; font-weight: 600; transition: var(--transition); }
+.card-btn:hover { background: var(--primary-dark); } */
+
+/* ==================== HOW IT WORKS ==================== */
+.how-it-works { background: white; }
+.steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; position: relative; }
+.step-card { text-align: center; padding: 30px; position: relative; }
+.step-number { width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 700; color: white; margin: 0 auto 20px; position: relative; }
+.step-number::after { content: ''; position: absolute; width: 100%; height: 100%; border: 2px dashed var(--primary); border-radius: 50%; animation: spin 20s linear infinite; opacity: 0.3; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+.step-card h3 { font-size: 1.3rem; margin-bottom: 12px; color: var(--secondary); }
+.step-card p { color: var(--text-secondary); font-size: 0.95rem; }
+
+/* ==================== TESTIMONIALS ==================== */
+.testimonials { background: linear-gradient(180deg, var(--bg-light) 0%, #ede9fe 100%); }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.testimonial-card { background: white; padding: 30px; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.testimonial-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.testimonial-avatar { width: 56px; height: 56px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.4rem; font-weight: 700; }
+.testimonial-info h4 { font-size: 1.1rem; color: var(--secondary); }
+.testimonial-info p { font-size: 0.9rem; color: var(--text-muted); }
+.testimonial-text { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px; }
+.testimonial-stars { color: var(--accent); font-size: 0.9rem; }
+
+/* ==================== STATS ==================== */
+.stats-section { background: linear-gradient(135deg, var(--secondary), #1e1b4b); padding: 80px 0; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center; }
+.stats-number { font-size: 3.5rem; font-weight: 800; color: white; font-family: 'Outfit', sans-serif; }
+.stats-number span { color: var(--accent); }
+.stats-label { color: var(--text-muted); font-size: 1.1rem; }
+
+/* ==================== PRICING ==================== 
+.pricing-section { background: white; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; align-items: start; }
+.pricing-card { background: var(--bg-light); padding: 40px; border-radius: var(--radius-lg); text-align: center; transition: var(--transition); position: relative; }
+.pricing-card.popular { background: white; border: 2px solid var(--primary); transform: scale(1.05); z-index: 1; box-shadow: var(--shadow-lg); }
+.popular-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--primary); color: white; padding: 6px 20px; border-radius: var(--radius-xl); font-size: 0.8rem; font-weight: 600; }
+.pricing-card h3 { font-size: 1.4rem; margin-bottom: 8px; color: var(--secondary); }
+.pricing-value { font-size: 2.8rem; font-weight: 800; color: var(--secondary); margin: 20px 0; font-family: 'Outfit', sans-serif; }
+.pricing-value span { font-size: 1rem; font-weight: 400; color: var(--text-muted); }
+.pricing-features { list-style: none; margin-bottom: 30px; }
+.pricing-features li { padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+.pricing-features li i { color: var(--success); margin-right: 10px; }
+.pricing-btn { width: 100%; padding: 14px; background: white; border: 2px solid var(--text-muted); color: var(--text-primary); border-radius: var(--radius-xl); font-weight: 600; cursor: pointer; transition: var(--transition); }
+.pricing-card.popular .pricing-btn { background: var(--primary); border-color: var(--primary); color: white; }
+.pricing-btn:hover { border-color: var(--primary); color: var(--primary); }
+.pricing-card.popular .pricing-btn:hover { background: var(--primary-dark); } */
+
+/* ==================== FAQ ==================== */
+.faq { background: var(--bg-light); }
+.faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 900px; margin: 0 auto; }
+.faq-item { background: white; padding: 24px; border-radius: var(--radius-md); cursor: pointer; transition: var(--transition); }
+.faq-item.active { box-shadow: var(--shadow-md); border-left: 4px solid var(--primary); }
+.faq-question { display: flex; justify-content: space-between; align-items: center; }
+.faq-question h4 { font-size: 1.05rem; color: var(--secondary); }
+.faq-question i { transition: var(--transition); }
+.faq-item.active .faq-question i { transform: rotate(180deg); }
+.faq-answer { display: none; margin-top: 16px; color: var(--text-secondary); font-size: 0.95rem; }
+.faq-item.active .faq-answer { display: block; }
+
+/* ==================== CTA ==================== */
+.cta-section { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); padding: 100px 0; text-align: center; color: white; position: relative; overflow: hidden; }
+.cta-section::before { content: ''; position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, rgba(255,255,255,0.1), transparent 70%); top: -200px; right: -100px; }
+.cta-section h2 { font-size: 2.8rem; margin-bottom: 20px; color: white; }
+.cta-section p { font-size: 1.15rem; margin-bottom: 30px; opacity: 0.9; max-width: 600px; margin-left: auto; margin-right: auto; }
+.cta-buttons { display: flex; gap: 16px; justify-content: center; }
+.cta-buttons .btn-white { background: white; color: var(--primary); }
+.cta-buttons .btn-white:hover { background: var(--secondary); color: white; }
+
+/* ==================== FOOTER ==================== */
+footer { background: var(--secondary); color: white; padding-top: 80px; }
+.footer-main { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 60px; padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.footer-brand h3 { font-size: 1.8rem; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+.footer-brand p { color: var(--text-muted); margin-bottom: 24px; }
+.social-links { display: flex; gap: 12px; }
+.social-links a { width: 44px; height: 44px; background: rgba(255,255,255,0.1); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; transition: var(--transition); font-size: 1.1rem; }
+.social-links a:hover { background: var(--primary); transform: translateY(-3px); }
+.footer-col h4 { font-size: 1.1rem; margin-bottom: 24px; color: white; }
+.footer-col ul li { margin-bottom: 14px; }
+.footer-col ul li a { color: var(--text-muted); transition: var(--transition); }
+.footer-col ul li a:hover { color: var(--primary); }
+.footer-bottom { padding: 24px 0; text-align: center; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; }
+.footer-bottom p { font-size: 0.9rem; }
+.footer-legal { display: flex; gap: 24px; }
+.footer-legal a { color: var(--text-muted); font-size: 0.9rem; }
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+.hero-content { grid-template-columns: 1fr; text-align: center; }
+.hero-text p, .hero-features { margin: 0 auto 30px; }
+.hero-features { justify-content: center; }
+.hero-btns, .hero-stats { justify-content: center; }
+.hero-visual { display: none; }
+.categories-grid { grid-template-columns: repeat(3, 1fr); }
+.accounts-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+.nav-links { position: fixed; top: 80px; left: -100%; width: 100%; height: calc(100vh - 80px); background: white; flex-direction: column; align-items: center; justify-content: center; transition: var(--transition); }
+.nav-links.active { left: 0; }
+.mobile-toggle { display: block; }
+.hero-text h1 { font-size: 2.6rem; }
+.categories-grid { grid-template-columns: repeat(2, 1fr); }
+.accounts-grid, .testimonials-grid, .pricing-grid, .stats-grid, .steps-grid { grid-template-columns: 1fr; }
+.faq-grid { grid-template-columns: 1fr; }
+.footer-main { grid-template-columns: 1fr; gap: 40px; }
+.footer-bottom { flex-direction: column; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+<div class="container">
+<div class="nav-wrap">
+<a href="#" class="logo"><div class="logo-icon"><i class="fas fa-gamepad"></i></div>GameVault</a>
+<ul class="nav-links">
+<li><a href="#home" class="nav-link active">Beranda</a></li>
+<li><a href="#categories" class="nav-link">Kategori</a></li>
+<li><a href="tess.html" class="nav-link">Akun</a></li>
+<li><a href="#how-it-works" class="nav-link">Cara Beli</a></li>
+</ul>
+<div class="nav-actions">
+<a href="#" class="badge-notif" style="position:relative;"><i class="fas fa-bell" style="font-size:1.3rem;color:var(--text-secondary);"></i></a>
+<a href="daftar.html" class="btn btn-primary">Daftar Gratis</a>
+<div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+</div>
+</div>
+</div>
+</header>
+
+<!-- HERO SECTION -->
+<section id="home" class="hero">
+<div class="hero-bg"></div>
+<div class="hero-glow"></div>
+<div class="container">
+<div class="hero-content">
+<div class="hero-text hidden">
+<h1>Beli Akun Game <span>Terpercaya</span></h1>
+<p>Platform marketplace untuk pembelian dan penjualan akun game dengan proses aman, cepat, dan jaminan keamanan penuh.</p>
+<div class="hero-features">
+<div class="hero-feature"><i class="fas fa-shield-alt"></i> Jaminan Aman</div>
+<div class="hero-feature"><i class="fas fa-bolt"></i> Proses Cepat</div>
+<div class="hero-feature"><i class="fas fa-headset"></i> Support 24/7</div>
+</div>
+<div class="hero-btns">
+<a href="tess.html" class="btn btn-primary"><i class="fas fa-store"></i> Jelajahi Akun</a>
+<a href="#how-it-works" class="btn btn-outline"><i class="fas fa-info-circle"></i> Cara Beli</a>
+</div>
+<div class="hero-stats">
+<div class="hero-stat"><h3>...</h3><p>Akun Terjual</p></div>
+<div class="hero-stat"><h3>...</h3><p>User Aktif</p></div>
+<div class="hero-stat"><h3>...</h3><p>Rating</p></div>
+</div>
+</div>
+<div class="hero-visual hidden">
+<div class="game-card-preview">
+<div class="floating-deal">🔥 HOT DEAL</div>
+<div class="game-header">
+<div class="game-icon-large"><i class="fas fa-crown"></i></div>
+<div class="game-info">
+<h3>Mobile Legends</h3>
+<p>Account Full Skin Epic</p>
+</div>
+</div>
+<div class="account-details">
+<div class="acc-stat-box"><h4>Rank 1</h4><p>Global</p></div>
+<div class="acc-stat-box"><h4>500+</h4><p>Skin</p></div>
+<div class="acc-stat-box"><h4>320</h4><p>Heroes</p></div>
+<div class="acc-stat-box"><h4>Legend</h4><p>Tier</p></div>
+</div>
+<div class="price-tag">
+<div class="price">Rp 2.500.000</div>
+<button class="btn btn-accent"><i class="fas fa-shopping-cart"></i> Beli</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories" class="categories section">
+<div class="container">
+<div class="section-title hidden">
+<h2>Pilih <span class="text-gradient">Kategori Game</span></h2>
+<p>Temukan berbagai akun game populer dari berbagai genre.</p>
+</div>
+<div class="categories-grid">
+<div class="category-card active hidden">
+<div class="category-icon"><i class="fas fa-mobile-alt"></i></div>
+<h4>Mobile</h4><p>12 Akun</p>
+</div>
+<div class="category-card hidden">
+<div class="category-icon"><i class="fas fa-desktop"></i></div>
+<h4>PC</h4><p>8 Akun</p>
+</div>
+<div class="category-card hidden">
+<div class="category-icon"><i class="fas fa-crosshairs"></i></div>
+<h4>FPS</h4><p>15 Akun</p>
+</div>
+<div class="category-card hidden">
+<div class="category-icon"><i class="fas fa-chess"></i></div>
+<h4>MOBA</h4><p>20 Akun</p>
+</div>
+<div class="category-card hidden">
+<div class="category-icon"><i class="fas fa-dragon"></i></div>
+<h4>RPG</h4><p>18 Akun</p>
+</div>
+<div class="category-card hidden">
+<div class="category-icon"><i class="fas fa-fist-raised"></i></div>
+<h4>Fighting</h4><p>10 Akun</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FEATURED ACCOUNTS -->
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="how-it-works section">
+<div class="container">
+<div class="section-title hidden">
+<h2>Cara <span class="text-gradient">Memesan</span></h2>
+<p>Proses pembelian mudah dalam 4 langkah sederhana.</p>
+</div>
+<div class="steps-grid">
+<div class="step-card hidden">
+<div class="step-number">1</div>
+<h3>Pilih Akun</h3>
+<p>Browse koleksi akun game dan pilih yang Anda inginkan.</p>
+</div>
+<div class="step-card hidden">
+<div class="step-number">2</div>
+<h3>Kontak Admin</h3>
+<p>Hubungi kami via WhatsApp untuk konfirmasi akun.</p>
+</div>
+<div class="step-card hidden">
+<div class="step-number">3</div>
+<h3>lakukan Pembayaran</h3>
+<p>Bayar aman via_transfer bank atau e-wallet.</p>
+</div>
+<div class="step-card hidden">
+<div class="step-number">4</div>
+<h3>Dapatkan Akun</h3>
+<p>Akun dikirim langsung dalam hitungan menit.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials section">
+<div class="container">
+<div class="section-title hidden">
+<h2>Apa Kata <span class="text-gradient">Pelanggan</span></h2>
+<p>Kepuasan pelanggan adalah prioritas utama kami.</p>
+</div>
+<div class="testimonials-grid">
+<div class="testimonial-card hidden">
+<div class="testimonial-header">
+<div class="testimonial-avatar">H</div>
+<div class="testimonial-info"><h4>Halid</h4><p>...</p></div>
+</div>
+<p class="testimonial-text">"keren min web nya"</p>
+<div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+</div>
+<div class="testimonial-card hidden">
+<div class="testimonial-header">
+<div class="testimonial-avatar">H</div>
+<div class="testimonial-info"><h4>Halid</h4><p>...</p></div>
+</div>
+<p class="testimonial-text">"Terpercaya min website nya"</p>
+<div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+</div>
+<div class="testimonial-card hidden">
+<div class="testimonial-header">
+<div class="testimonial-avatar">H</div>
+<div class="testimonial-info"><h4>Halid</h4><p>...</p></div>
+</div>
+<p class="testimonial-text">"Akunya spek ++ min"</p>
+<div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+<div class="container">
+<div class="stats-grid">
+<div class="hidden"><div class="stats-number">...<span>+</span></div><div class="stats-label">Akun Terjual</div></div>
+<div class="hidden"><div class="stats-number">..<span>.</span></div><div class="stats-label">Pelanggan Puas</div></div>
+<div class="hidden"><div class="stats-number">...<span>+</span></div><div class="stats-label">Game Tersedia</div></div>
+<div class="hidden"><div class="stats-number">...</div><div class="stats-label">Customer Service</div></div>
+</div>
+</div>
+</section>
+
+<!-- PRICING -->
+
+<!-- FAQ -->
+<section class="faq section">
+<div class="container">
+<div class="section-title hidden">
+<h2>Pertanyaan <span class="text-gradient">Umum</span></h2>
+<p>Temukan jawaban pertanyaan Anda di sini.</p>
+</div>
+<div class="faq-grid">
+<div class="faq-item hidden">
+<div class="faq-question"><h4>Apakah akun garansi aman?</h4><i class="fas fa-chevron-down"></i></div>
+<div class="faq-answer">Ya! Kami memberikan garansi 100% untuk setiap pembelian. Jika ada masalah, kami akan mengembalikan dana atau mengganti akun.</div>
+</div>
+<div class="faq-item hidden">
+<div class="faq-question"><h4>Berapa lama proses transfer akun?</h4><i class="fas fa-chevron-down"></i></div>
+<div class="faq-answer">Proses transfer akun dilakukan dalam 5-30 menit setelah pembayaran terkonfirmasi.</div>
+</div>
+<div class="faq-item hidden">
+<div class="faq-question"><h4>Metode pembayaran apa saja?</h4><i class="fas fa-chevron-down"></i></div>
+<div class="faq-answer">Kami menerima pembayaran via Transfer Bank (BCA, BRI, Mandiri), GoPay, Dana, dan QRIS.</div>
+</div>
+<div class="faq-item hidden">
+<div class="faq-question"><h4>Bisa nego harga?</h4><i class="fas fa-chevron-down"></i></div>
+<div class="faq-answer">Harga sudah final kecuali untuk akun khusus atau pembelian dalam jumlah banyak.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+<div class="container hidden">
+<h2>Siap Mendapatkan Akun Impian?</h2>
+<p>Bergabunglah ribuan gamers yang telah menemukan akun game terbaik mereka di GameVault.</p>
+<div class="cta-buttons">
+<a href="tess.html" class="btn btn-white"><i class="fas fa-store"></i> Lihat Akun</a>
+<a href="#contact" class="btn" style="background:transparent;border:2px solid white;color:white;"><i class="fab fa-whatsapp"></i> Hubungi Kami</a>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+<div class="container">
+<div class="footer-main">
+<div class="footer-brand">
+<h3><div class="logo-icon"><i class="fas fa-gamepad"></i></div>GameVault</h3>
+<p>Marketplace akun game terpercaya Indonesia. Jual beli akun game aman, cepat, dan profesional.</p>
+<div class="social-links">
+<a href="#"><i class="fab fa-whatsapp"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-tiktok"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+</div>
+</div>
+<div class="footer-col">
+<h4>Kategori</h4>
+<ul>
+<li><a href="tess.html?cat=moba">Mobile Legends</a></li>
+<li><a href="tess.html?cat=mobile">Free Fire</a></li>
+<li><a href="tess.html?cat=fps">PUBG Mobile</a></li>
+<li><a href="tess.html?cat=rpg">Genshin Impact</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Informasi</h4>
+<ul>
+<li><a href="#">Tentang Kami</a></li>
+<li><a href="#">Cara Beli</a></li>
+<li><a href="#">Kebijakan Privasi</a></li>
+<li><a href="#">Syarat & Ketentuan</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Kontak</h4>
+<ul>
+<li><a href="#"><i class="fab fa-whatsapp"></i> +62881037898183</a></li>
+<li><a href="#"><i class="fas fa-envelope"></i> halidahdiyat@gmail.com</a></li>
+<li><a href="#"><i class="fas fa-map-marker-alt"></i> Lombok, Indonesia</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2024 GameVault. All rights reserved.</p>
+<div class="footer-legal">
+<a href="#">Privacy</a>
+<a href="#">Terms</a>
+<a href="#">Support</a>
+</div>
+</div>
+</div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+const header = document.querySelector('header');
+const mobileToggle = document.querySelector('.mobile-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+// Header scroll effect
+window.addEventListener('scroll', () => {
+header.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu toggle
+mobileToggle.addEventListener('click', () => {
+navLinks.classList.toggle('active');
+mobileToggle.innerHTML = navLinks.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+});
+
+// Close mobile menu when link clicked
+document.querySelectorAll('.nav-link').forEach(link => {
+link.addEventListener('click', () => {
+navLinks.classList.remove('active');
+mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+});
+});
+
+// Scroll animation (Intersection Observer)
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add('show');
+}
+});
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+item.querySelector('.faq-question').addEventListener('click', () => {
+item.classList.toggle('active');
+});
+});
+
+// Category filter
+document.querySelectorAll('.category-card').forEach(card => {
+card.addEventListener('click', () => {
+document.querySelectorAll('.category-card').forEach(c => c.classList.remove('active'));
+card.classList.add('active');
+});
+});
+</script>
+</body>
+</html>
